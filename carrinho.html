@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Carrinho</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
+        body { background-color:#f5f5f5; color:#111; max-width:500px; margin:0 auto; padding-top: 60px; padding-bottom: 80px; min-height: 100vh; }
+        .cart-header { position:fixed; top:0; left:0; right:0; max-width:500px; margin:0 auto; height:52px; background:white; display:flex; align-items:center; padding:0 16px; font-weight:600; font-size:18px; z-index:151; border-bottom:1px solid #eee; }
+        .cart-back-btn { margin-right:16px; font-size:24px; cursor:pointer; display:flex; align-items:center; }
+        #cart-items-list { padding: 10px 0; }
+        .cart-item { background:white; margin:10px 16px; padding:12px; border-radius:8px; display:flex; gap:12px; align-items:center; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        .cart-check { width:20px; height:20px; border:2px solid #ccc; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; color:white; font-size:12px; flex-shrink: 0; }
+        .cart-check.checked { background:#fe2c55; border-color:#fe2c55; }
+        .cart-img { width:80px; height:80px; object-fit:cover; border-radius:4px; background:#eee; flex-shrink: 0; }
+        .cart-info { flex:1; min-width: 0; }
+        .cart-title { font-size:13px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.3; margin-bottom:4px; font-weight: 500; }
+        .cart-variant { background:#f5f5f5; display:inline-block; padding:2px 6px; font-size:11px; color:#666; border-radius:4px; margin-bottom:6px; }
+        .cart-price-row { display:flex; justify-content:space-between; align-items:center; margin-top: 5px; }
+        .cart-price { color:#fe2c55; font-weight:700; font-size: 15px; }
+        .cart-qty-control { display:flex; border:1px solid #ddd; border-radius:4px; height: 24px; align-items: center; }
+        .cart-qty-control button { width:24px; height:100%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #333; cursor: pointer; border: none; background: transparent; }
+        .cart-qty-control span { width:30px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight: 600; }
+        .cart-footer { position:fixed; bottom:0; left:0; right:0; max-width:500px; margin:0 auto; background:white; padding:12px 16px; border-top:1px solid #eee; display:flex; justify-content:space-between; align-items:center; z-index:152; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+        .cart-total-label { font-size:12px; color:#666; }
+        .cart-total-val { color:#fe2c55; font-weight:700; font-size:18px; }
+        .cart-checkout-btn { background:#fe2c55; color:white; padding:12px 24px; border-radius:30px; font-weight:600; font-size:15px; border: none; cursor: pointer; }
+        .empty-cart { text-align: center; padding: 40px 20px; color: #999; }
+        .empty-cart svg { width: 60px; height: 60px; margin-bottom: 15px; stroke: #ddd; }
+    </style>
+
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load('D4N38C3C77UA1JCQ3NC0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+
+</head>
+<body>
+    <div class="cart-header">
+        <div class="cart-back-btn" onclick="goBack()"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"></path></svg></div>
+        <div>Carrinho (<span id="header-count">0</span>)</div>
+    </div>
+    <div id="cart-items-list"></div>
+    <div class="cart-footer">
+        <div><div class="cart-total-label">Total</div><div class="cart-total-val">R$ <span id="cart-total">0,00</span></div></div>
+        <button class="cart-checkout-btn" onclick="checkoutCart()">Finalizar compra (<span id="cart-count-btn">0</span>)</button>
+    </div>
+    <script>
+        const STORAGE_KEY = 'tktk_cart_items';
+        let cartItems = [];
+        function loadCart() { const stored = localStorage.getItem(STORAGE_KEY); cartItems = stored ? JSON.parse(stored) : []; renderCart(); }
+        function goBack() { if(document.referrer) { window.history.back(); } else { window.location.href = 'index.php'; } }
+        function saveCart() { localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems)); renderCart(); }
+        function renderCart() {
+            const list = document.getElementById('cart-items-list'); const headerCount = document.getElementById('header-count'); const footerCount = document.getElementById('cart-count-btn'); const footerTotal = document.getElementById('cart-total');
+            list.innerHTML = '';
+            if (cartItems.length === 0) {
+                list.innerHTML = `<div class="empty-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><p>Seu carrinho está vazio</p></div>`;
+                headerCount.textContent = '0'; footerCount.textContent = '0'; footerTotal.textContent = '0,00'; return;
+            }
+            let total = 0; let selectedCount = 0;
+            cartItems.forEach((item, idx) => {
+                const numPrice = parseFloat(String(item.price).replace('R$', '').replace('.', '').replace(',', '.'));
+                if(item.selected) { total += numPrice * item.qty; selectedCount++; }
+                const html = `<div class="cart-item"><div class="cart-check ${item.selected ? 'checked' : ''}" onclick="toggleItem(${idx})">${item.selected ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}</div><img src="${item.image}" class="cart-img"><div class="cart-info"><div class="cart-title">${item.title}</div><div class="cart-variant">${item.color ? item.color : ''}${item.size ? (item.color ? ' / ' : '') + item.size : ''}</div><div class="cart-price-row"><div class="cart-price">R$ ${item.price}</div><div class="cart-qty-control"><button onclick="changeCartQty(${idx}, -1)">-</button><span>${item.qty}</span><button onclick="changeCartQty(${idx}, 1)">+</button></div></div></div></div>`;
+                list.innerHTML += html;
+            });
+            headerCount.textContent = cartItems.length; footerCount.textContent = selectedCount; footerTotal.textContent = total.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        }
+        window.toggleItem = function(idx) { cartItems[idx].selected = !cartItems[idx].selected; saveCart(); };
+        window.changeCartQty = function(idx, delta) { cartItems[idx].qty += delta; if(cartItems[idx].qty < 1) { if(confirm("Remover item do carrinho?")) { cartItems.splice(idx, 1); } else { cartItems[idx].qty = 1; } } saveCart(); };
+        window.checkoutCart = function() {
+            const selected = cartItems.filter(i => i.selected);
+            if(selected.length === 0) return alert("Selecione pelo menos um item.");
+            const total = selected.reduce((acc, i) => { const p = parseFloat(String(i.price).replace('R$', '').replace('.', '').replace(',', '.')); return acc + (p * i.qty); }, 0);
+            const url = new URL('checkout.php', window.location.href); 
+            url.searchParams.append('produto', selected.length > 1 ? 'Pedido (' + selected.length + ' itens)' : selected[0].title);
+            url.searchParams.append('preco', total.toFixed(2).replace('.', ','));
+            url.searchParams.append('imagem', selected[0].image);
+            url.searchParams.append('quantidade', 1);
+            
+            // CORREÇÃO: Enviando storeName no JSON
+            const itemsData = JSON.stringify(selected.map(i => ({ 
+                title: i.title, 
+                price: i.price, 
+                image: i.image, 
+                qty: i.qty, 
+                storeName: i.storeName, // <--- Aqui está a correção
+                variant: (i.color ? i.color : '') + (i.size ? ' ' + i.size : '') 
+            })));
+            
+            url.searchParams.append('items_data', encodeURIComponent(itemsData));
+            window.location.href = url.toString();
+        };
+        loadCart();
+    </script>
+</body>
+</html>

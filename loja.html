@@ -1,0 +1,213 @@
+
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load('D4N38C3C77UA1JCQ3NC0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #fff; color: #161823; max-width: 500px; margin: 0 auto; padding-top: 105px; padding-bottom: 20px; min-height: 100vh; position: relative; }
+        .fixed-header-group { position: fixed; top: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto; background: white; z-index: 100; border-bottom: 1px solid #f1f1f2; }
+        .top-bar { display: flex; align-items: center; padding: 8px 12px; gap: 10px; height: 50px; }
+        .btn-back { font-size: 20px; cursor: pointer; color: #161823; padding: 4px; }
+        .search-box { flex: 1; background: #f1f1f2; border-radius: 4px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; height: 36px; }
+        .search-box svg { color: #888; width: 16px; height: 16px; }
+        .search-input { border: none; background: transparent; width: 100%; outline: none; font-size: 14px; color: #161823; }
+        .top-icons { display: flex; gap: 12px; align-items: center; }
+        .icon-btn { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .cart-badge { position: absolute; top: -4px; right: -4px; background: #fe2c55; color: white; border-radius: 50%; width: 16px; height: 16px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid white; box-sizing: content-box; }
+        .store-header { padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+        .store-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: contain; border: 1px solid #f1f1f2; }
+        .store-info-text { flex: 1; }
+        .store-name { font-size: 15px; font-weight: 600; color: #161823; margin-bottom: 2px; }
+        .store-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+        .btn-follow { background: #fe2c55; color: white; border: none; padding: 6px 24px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; width: 100px; text-align: center; }
+        .btn-msg { background: white; color: #161823; border: 1px solid #e3e3e4; padding: 6px 24px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; width: 100px; text-align: center; }
+        .nav-tabs { display: flex; border-bottom: 0.5px solid #e3e3e4; padding: 0 4px; }
+        .nav-item { flex: 1; text-align: center; padding: 10px 0; font-size: 14px; color: #888; cursor: pointer; position: relative; font-weight: 500; }
+        .nav-item.active { color: #161823; font-weight: 700; }
+        .nav-item.active::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 3px; background: #161823; border-radius: 2px 2px 0 0; }
+        .filters-bar { display: flex; align-items: center; padding: 10px 16px; gap: 15px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid #f8f8f8; }
+        .filter-opt { font-size: 13px; color: #757575; cursor: pointer; }
+        .filter-opt.active { color: #161823; font-weight: 600; }
+        .filter-separator { width: 1px; height: 12px; background: #e3e3e4; }
+        .filter-icon-container { margin-left: auto; display: flex; align-items: center; cursor: pointer; padding-left: 10px; }
+        .products-list { padding: 0; background: #fff; }
+        .product-card { display: flex; padding: 12px 16px; border-bottom: 1px solid #f8f8f8; gap: 12px; position: relative; }
+        .prod-img-box { width: 100px; height: 100px; flex-shrink: 0; background: #f8f8f8; border-radius: 4px; overflow: hidden; }
+        .prod-img { width: 100%; height: 100%; object-fit: cover; }
+        .prod-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .prod-title { font-size: 13px; color: #161823; margin-bottom: 6px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prod-badges { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+        .badge-off { background: #fff2f5; color: #fe2c55; border: 1px solid #ffdce3; font-size: 10px; padding: 1px 4px; border-radius: 2px; font-weight: 500; display: flex; align-items: center; }
+        .badge-free { background: #e0fbf7; color: #00bfa5; font-size: 10px; padding: 1px 4px; border-radius: 2px; font-weight: 500; }
+        .prod-meta { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #757575; margin-bottom: 4px; }
+        .star-icon { color: #f5a623; width: 10px; height: 10px; }
+        .price-box { margin-top: auto; }
+        .price-current { color: #fe2c55; font-size: 16px; font-weight: 700; }
+        .price-original { color: #b0b0b4; font-size: 11px; text-decoration: line-through; display: block; margin-top: 1px; }
+        .card-actions { position: absolute; bottom: 12px; right: 16px; display: flex; align-items: center; gap: 8px; }
+        .btn-mini-cart { width: 32px; height: 32px; border-radius: 4px; background: #fff2f5; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; color: #fe2c55; }
+        .btn-buy-card { background: #fe2c55; color: white; border: none; padding: 0 20px; height: 32px; border-radius: 4px; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .empty-state { text-align: center; padding: 40px; color: #999; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 2000; align-items: flex-end; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: white; width: 100%; max-width: 500px; border-radius: 16px 16px 0 0; padding: 16px; animation: slideUp 0.3s; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; position: relative; padding-bottom: 30px; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .modal-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; background: #f1f1f2; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; color: #161823; z-index: 50; }
+        .modal-header { display: flex; gap: 12px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #f0f0f0; margin-top: 20px; }
+        .modal-img { width: 80px; height: 80px; border-radius: 4px; object-fit: cover; }
+        .modal-price-area { display: flex; flex-direction: column; justify-content: flex-end; }
+        .modal-price-val { font-size: 20px; font-weight: 700; color: #fe2c55; }
+        .opt-group { margin-bottom: 20px; display: block; }
+        .opt-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #333; }
+        .color-list { display: flex; gap: 10px; flex-wrap: wrap; }
+        .color-item { border: 1px solid #e0e0e0; border-radius: 4px; cursor: pointer; width: 70px; display: flex; flex-direction: column; overflow: hidden; }
+        .color-item img { width: 100%; height: 70px; object-fit: cover; }
+        .color-item span { font-size: 10px; text-align: center; padding: 4px 2px; background: #fff; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .color-item.selected { border-color: #000; border-width: 1px; }
+        .size-list { display: flex; gap: 8px; flex-wrap: wrap; }
+        .size-item { border: 1px solid #ddd; padding: 8px 16px; min-width: 45px; text-align: center; border-radius: 2px; cursor: pointer; font-size: 13px; color: #333; background: #fff; }
+        .size-item.selected { border-color: #fe2c55; color: #fe2c55; background: #fff0f2; }
+        .modal-footer { margin-top: 20px; }
+        .btn-confirm-add { width: 100%; background: #fe2c55; color: white; padding: 14px; border-radius: 4px; font-weight: 600; font-size: 16px; border: none; cursor: pointer; }
+        .btn-confirm-add:disabled { opacity: 0.6; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="fixed-header-group">
+        <div class="top-bar">
+            <div class="btn-back" onclick="window.history.back()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+            <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="text" class="search-input" placeholder="Pesquisar" id="search-input"></div>
+            <div class="top-icons">
+                <div class="icon-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></div>
+                <div class="icon-btn" onclick="window.location.href='carrinho.html'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 20a1 1 0 100 2 1 1 0 000-2z"/><path d="M20 20a1 1 0 100 2 1 1 0 000-2z"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg><span class="cart-badge" id="cart-badge">0</span></div>
+            </div>
+        </div>
+        <div class="store-header">
+            <img src="" alt="Logo" class="store-logo" id="store-logo">
+            <div class="store-info-text"><div class="store-name" id="store-name">Nome da Loja</div></div>
+            <div class="store-actions"><button class="btn-follow">Seguir</button><button class="btn-msg">Mensagem</button></div>
+        </div>
+        <div class="nav-tabs"><div class="nav-item">Página inicial</div><div class="nav-item active">Produtos</div><div class="nav-item">Categorias</div></div>
+        <div class="filters-bar">
+            <div class="filter-opt active">Recomendado</div><div class="filter-separator"></div><div class="filter-opt">Mais vendidos</div><div class="filter-separator"></div><div class="filter-opt">Lançamentos</div>
+            <div class="filter-icon-container"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg></div>
+        </div>
+    </div>
+    <div class="products-list" id="products-container"><div class="empty-state">Carregando...</div></div>
+    <div id="variation-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            <div class="modal-header"><img src="" class="modal-img" id="mod-img"><div class="modal-price-area"><div class="modal-price-val" id="mod-price">R$ 0,00</div><div style="font-size:13px; color:#666; margin-top:4px;" id="mod-selection">Selecione as opções</div></div></div>
+            <div id="mod-options-container"></div>
+            <div class="modal-footer"><button class="btn-confirm-add" id="btn-confirm-add" disabled onclick="confirmAddToCart()">Confirmar</button></div>
+        </div>
+    </div>
+    <script>
+        const STORAGE_KEY = 'tktk_cart_items';
+        const PRODUCTS_KEY = 'tktk_all_products';
+        let allProducts = {"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/":{"id":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/","productTitle":"Kit 2 Calças Legging Femininas Suplex Liso Zero Transparência E Cintura Alta","currentPrice":"34,90","originalPrice":"95,90","mainImage":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/7244694cab964c9fa0150aa1b9e89b3d~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/e2ba5b4678a74ae48d74392537966e68~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Preto/Azul","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/7244694cab964c9fa0150aa1b9e89b3d~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Preto/Marrom","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/064a126520c8422cbf33257b01335888~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Preto/Verde","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/96c7d8fb12bf4dcf8581a77e7ab5eecd~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Preto/Roxo","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/ac6be6f27eb140bc8bc864eddac8013f~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Preto/Preto","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/a3617dbfbc1849d3a0edc6f0eaf6fb1e~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Roxo/Azul","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/d2f6f33fec4845bc907eaa12090d4a44~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Marrom/Marrom","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/114d656e8ae148ee95c9d6f17167c429~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Azul/Azul","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b014f6e2bfb144db8f0e35893358917b~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Roxo/Roxo","price":"34,90","originalPrice":"34,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbfXUkx135-GogrD/"}],"sizes":["P (34/36)","M (36/38)","G (40/42)","GG (44/46)"]},"https://vt.tiktok.com/ZSHTbPf8RWqJb-67guG/":{"id":"https://vt.tiktok.com/ZSHTbPf8RWqJb-67guG/","productTitle":"Macaquinho Feminino Canelado Curto Anarruga Ajustado Roupa Feminina Estilosa","currentPrice":"18,93","originalPrice":"26,99","mainImage":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/491401ef51274102a20852fffa39a402~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","productRating":5,"salesCount":136,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/491401ef51274102a20852fffa39a402~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Padrão","price":"18,93","checkoutUrl":"https://vt.tiktok.com/ZSHTbPf8RWqJb-67guG/","originalPrice":"26,99"}],"sizes":[]},"https://vt.tiktok.com/ZSHTbPPa2Qv6F-mKQj7/":{"id":"https://vt.tiktok.com/ZSHTbPPa2Qv6F-mKQj7/","productTitle":"Macaquinho Fitness Smile Malbec Academia Poliamida Compressão Média UV50+ para Musculação e Pilates com Alças Fina e Design Moderno","currentPrice":"62,14","originalPrice":"77,67","mainImage":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0ba454016387419bb14d69150cf6fef3~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","productRating":4.9,"salesCount":434,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c1f58e0d40e64983b75eb8d045ca8c83~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393","name":"Malbec","price":"62,14","checkoutUrl":"https://vt.tiktok.com/ZSHTbPPa2Qv6F-mKQj7/","originalPrice":"77,67"}],"sizes":[]},"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/":{"id":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","productTitle":"Macacão De Alta Elasticidade Integrado De Ajuste Apertado Para Fato De Beleza Aérea Feminino Yoga","currentPrice":"59,90","originalPrice":"119,00","mainImage":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/ebc48fb7163346bc9139632bad64eb97~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","productRating":4.4,"salesCount":6656,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/93d32a9fb834498ca1b8f20a7edad1b4~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Preto","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"},{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/da1fb76bcf2e45e0bf9acad7ad588f2e~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Marrom","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"},{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/51795eadeb1341a9a04816c3b32536ea~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Rose","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"},{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/696acad5d3144f039fe4845da1c803a2~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Azul","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"},{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/96dc5b14108a4e5e9e92df8f53f77603~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Branco","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"},{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/c6fd009a65e141c8bdcf5d795802db8b~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Verde Oliva","price":"59,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbPuYyLWuj-qcj0j/","originalPrice":"119,00"}],"sizes":[]},"https://vt.tiktok.com/ZSHTbak51kBKq-4y6YU/":{"id":"https://vt.tiktok.com/ZSHTbak51kBKq-4y6YU/","productTitle":"kit 3 /kit 2/kit 1 Macacão Macaquinho Curto Ribana Canelado Feminino Forro Duplo Comfy Estiloso aleatória cor","currentPrice":"57,50","originalPrice":"115,00","mainImage":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b22f7d770ed74da9b547c62c96205ec2~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","productRating":4.4,"salesCount":200,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/8caf977451ed47b5b9f74e91fda1b9ca~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"aleatório* 1","price":"57,50","checkoutUrl":"https://vt.tiktok.com/ZSHTbak51kBKq-4y6YU/","originalPrice":"115,00"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/8caf977451ed47b5b9f74e91fda1b9ca~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"aleatório* 2","price":"104,00","checkoutUrl":"https://vt.tiktok.com/ZSHTbak51kBKq-4y6YU/","originalPrice":"208,00"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/8caf977451ed47b5b9f74e91fda1b9ca~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"aleatório* 3","price":"154,50","checkoutUrl":"https://vt.tiktok.com/ZSHTbak51kBKq-4y6YU/","originalPrice":"309,00"}],"sizes":[]},"https://vt.tiktok.com/ZSHTbauup7w6n-iVxiX/":{"id":"https://vt.tiktok.com/ZSHTbauup7w6n-iVxiX/","productTitle":"Kit Body Cream e Body Splash Blue Mist","currentPrice":"79,90","originalPrice":"89,90","mainImage":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5d944f54d8ff42c48f9b0a3a69803ab6~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","productRating":4.3,"salesCount":44604,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/5d944f54d8ff42c48f9b0a3a69803ab6~tplv-aphluv4xwc-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Padrão","price":"79,90","checkoutUrl":"https://vt.tiktok.com/ZSHTbauup7w6n-iVxiX/","originalPrice":"89,90"}],"sizes":[]},"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/":{"id":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","productTitle":"Kit 2 Macaquinhos Fitness Costas Nua Zero Transparência Academia Crossfit","currentPrice":"129,90","originalPrice":"189,90","mainImage":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/fe2b014f39a745089b7c7853adb8a2d7~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","productRating":"4.9","salesCount":1,"storeName":"MonnaFit","storeLogoUrl":"https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/0e1274ad1f294917a440479287e32eea~tplv-aphluv4xwc-resize-png:300:300.png?dr=15580&t=555f072d&ps=933b5bde&shp=905da467&shcp=6ce186a1&idc=my&from=2422056039","colors":[{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/e57ae1e3f40841ff8bbf41bb5bf931e8~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"2x Black","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/9eb98cef659f473cb86ac62e1e66b8bf~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"2x Marine","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/7a27e9a221ae43ceb38220fee9198aa4~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"2x Babaloo","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/fc476541e46b47729de6c671cfa7b61e~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"2x Capuccino","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/6c41abcbd81e4967aaed829670ef2e1f~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"2x Militar","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/632279b6400c4e1bb8c3464f7b86f9ad~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Black + Militar","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/afc0b05d288f48c388448b54d9bcc586~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Black + Marine","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/8571027a7f554c768420885a23676abd~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Black + Babaloo","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"},{"imageUrl":"https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b4d80d1bf4814eb88acd57b31b9557ab~tplv-o3syd03w52-resize-jpeg:800:800.jpeg?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my2&from=1826719393","name":"Black + Capuccino","price":"129,90","checkoutUrl":"https://vt.tiktok.com/ZSHTba4NEKLBh-0sdDW/","originalPrice":"189,90"}],"sizes":[]}}; 
+        let currentModalProductId = null; let selectedColor = null; let selectedSize = null;
+        function init() {
+            if (Object.keys(allProducts).length === 0) { const productsData = localStorage.getItem(PRODUCTS_KEY); if (productsData) allProducts = JSON.parse(productsData); }
+            loadStoreInfo(); renderProducts(); updateCartBadge();
+            document.getElementById('search-input').addEventListener('input', (e) => { const term = e.target.value.toLowerCase(); renderProducts(term); });
+        }
+        function loadStoreInfo() {
+            const mainProduct = Object.values(allProducts)[0];
+            if (mainProduct) { document.getElementById('store-name').textContent = mainProduct.storeName || 'Loja'; document.getElementById('store-logo').src = mainProduct.storeLogoUrl || 'https://via.placeholder.com/50'; document.title = mainProduct.storeName || 'Loja'; }
+        }
+        function renderProducts(filter = '') {
+            const container = document.getElementById('products-container');
+            const products = Object.entries(allProducts).map(([id, p]) => ({id, ...p}));
+            const filtered = products.filter(p => (p.productTitle || '').toLowerCase().includes(filter));
+            if (filtered.length === 0) { container.innerHTML = '<div class="empty-state">Nenhum produto encontrado.</div>'; return; }
+            container.innerHTML = filtered.map(p => {
+                const price = p.currentPrice || '0,00'; const original = p.originalPrice || ''; const hasDiscount = original && original !== price;
+                let discountBadge = hasDiscount ? '<div class="badge-off"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="margin-right:2px"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>60% OFF</div>' : '<div class="badge-off">60% OFF</div>';
+                return `
+                <div class="product-card">
+                    <div class="prod-img-box" onclick="goToProduct('${p.id}')"><img src="${p.mainImage}" class="prod-img" alt="Prod"></div>
+                    <div class="prod-info">
+                        <div class="prod-title" onclick="goToProduct('${p.id}')">${p.productTitle}</div>
+                        <div class="prod-badges">${discountBadge}<div class="badge-free">Frete grátis</div></div>
+                        <div class="prod-meta"><svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><span>5 | ${p.salesCount || 100} vendido(s)</span></div>
+                        <div class="price-box"><div class="price-current">R$ ${price}</div>${original ? `<div class="price-original">R$ ${original}</div>` : '<div class="price-original">R$ 599,99</div>'}</div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-mini-cart" onclick="openOptionsModal('${p.id}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20a1 1 0 100 2 1 1 0 000-2z"/><path d="M20 20a1 1 0 100 2 1 1 0 000-2z"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>
+                        <button class="btn-buy-card" onclick="goToProduct('${p.id}')">Comprar</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function openOptionsModal(id) {
+            const p = allProducts[id]; if(!p) return;
+            const hasColors = p.colors && p.colors.length > 0; const hasSizes = p.sizes && p.sizes.length > 0;
+            if (!hasColors && !hasSizes) { addToCartDirect(id, p.productTitle, p.currentPrice, p.mainImage); return; }
+            currentModalProductId = id; selectedColor = hasColors ? null : '__none__'; selectedSize = hasSizes ? null : '__none__';
+            document.getElementById('mod-img').src = p.mainImage; document.getElementById('mod-price').innerText = 'R$ ' + p.currentPrice;
+            const container = document.getElementById('mod-options-container'); container.innerHTML = '';
+            if (hasColors) {
+                let html = '<div class="opt-group"><div class="opt-title">Cor</div><div class="color-list">';
+                p.colors.forEach(c => { const imgUrl = c.imageUrl || 'https://placehold.co/70x70?text=.'; html += `<div class="color-item" onclick="selectColor('${c.name}', '${c.imageUrl}', '${c.price}')" data-val="${c.name}"><img src="${imgUrl}"><span>${c.name}</span></div>`; });
+                html += '</div></div>'; container.innerHTML += html;
+            }
+            if (hasSizes) {
+                let html = '<div class="opt-group" style="margin-top:15px;"><div class="opt-title">Tamanho</div><div class="size-list">';
+                p.sizes.forEach(s => { const cleanS = s.trim(); html += `<div class="size-item" onclick="selectSize('${cleanS}')" data-val="${cleanS}">${cleanS}</div>`; });
+                html += '</div></div>'; container.innerHTML += html;
+            }
+            updateModalButton(); document.getElementById('variation-modal').classList.add('active');
+        }
+        function closeModal() { document.getElementById('variation-modal').classList.remove('active'); }
+        function selectColor(name, img, price) {
+            selectedColor = name; document.querySelectorAll('.color-item').forEach(el => el.classList.remove('selected'));
+            const clicked = document.querySelector(`.color-item[data-val="${name}"]`); if(clicked) clicked.classList.add('selected');
+            if(img && img !== 'undefined' && img !== '') document.getElementById('mod-img').src = img;
+            if(price && price !== 'undefined' && price !== '') document.getElementById('mod-price').innerText = 'R$ ' + price;
+            updateModalButton();
+        }
+        function selectSize(name) {
+            selectedSize = name; document.querySelectorAll('.size-item').forEach(el => el.classList.remove('selected'));
+            const clicked = Array.from(document.querySelectorAll('.size-item')).find(el => el.getAttribute('data-val') === name); if(clicked) clicked.classList.add('selected');
+            updateModalButton();
+        }
+        function updateModalButton() {
+            const btn = document.getElementById('btn-confirm-add'); const txt = document.getElementById('mod-selection');
+            if(selectedColor && selectedSize) {
+                btn.disabled = false; btn.style.opacity = '1';
+                let desc = ''; if(selectedColor !== '__none__') desc += selectedColor; if(selectedSize !== '__none__') desc += (desc ? ', ' : '') + selectedSize;
+                txt.innerText = desc || 'Padrão';
+            } else { btn.disabled = true; btn.style.opacity = '0.6'; txt.innerText = 'Selecione as opções'; }
+        }
+        function confirmAddToCart() {
+            const p = allProducts[currentModalProductId]; const currentImg = document.getElementById('mod-img').src; const currentPriceText = document.getElementById('mod-price').innerText.replace('R$ ', '');
+            const colorVal = selectedColor === '__none__' ? '' : selectedColor; const sizeVal = selectedSize === '__none__' ? '' : selectedSize;
+            addToCartDirect(currentModalProductId, p.productTitle, currentPriceText, currentImg, colorVal, sizeVal); closeModal();
+        }
+        function addToCartDirect(id, title, price, image, color = '', size = '') {
+            const cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const exists = cart.find(i => i.productId === id && i.color === color && i.size === size);
+            if(exists) { exists.qty++; } else { cart.push({ productId: id, title: title, price: price, image: image, qty: 1, selected: true, color: color, size: size }); }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); updateCartBadge();
+            const badge = document.getElementById('cart-badge'); badge.style.transform = 'scale(1.5)'; setTimeout(() => badge.style.transform = 'scale(1)', 200);
+        }
+        function goToProduct(id) { window.location.href = 'index.php?product=' + encodeURIComponent(id); }
+        function updateCartBadge() { const cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); document.getElementById('cart-badge').textContent = cart.length; }
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
